@@ -6,8 +6,8 @@ public class OfferData {
     public String itemName;
     public int quantity;
     public int quantityTraded;
-    public int price;
-    public int spent;
+    public long price;
+    public long spent;
     public boolean isBuy;
     public String state;
 }

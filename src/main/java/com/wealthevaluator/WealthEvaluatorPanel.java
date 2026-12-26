@@ -294,7 +294,7 @@ class WealthEvaluatorPanel extends PluginPanel
 			return 0;
 		}
 		long total = 0;
-		int bondPrice = -1;
+		long bondPrice = -1;
 		for (Map.Entry<String, Integer> entry : items.entrySet())
 		{
 			int id;
@@ -322,11 +322,11 @@ class WealthEvaluatorPanel extends PluginPanel
 				{
 					bondPrice = itemManager.getItemPrice(TRADEABLE_BOND_ID);
 				}
-				total += (long) ((int) (0.9 * bondPrice)) * qty;
+				total += (long) (0.9 * bondPrice) * qty;
 			}
 			else
 			{
-				int price = itemManager.getItemPrice(id);
+				long price = itemManager.getItemPrice(id);
 				if (price > 0)
 				{
 					total += (long) price * qty;
@@ -364,7 +364,7 @@ class WealthEvaluatorPanel extends PluginPanel
 				int remaining = offer.quantity - offer.quantityTraded;
 				if (remaining > 0)
 				{
-					int price = itemManager.getItemPrice(offer.itemId);
+					long price = itemManager.getItemPrice(offer.itemId);
 					if (price > 0)
 					{
 						total += (long) price * remaining;
